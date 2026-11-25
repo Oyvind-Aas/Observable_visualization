@@ -1,0 +1,26 @@
+.DS_Store
+/dist/
+node_modules/
+yarn-error.log
+
+# Observable Framework build & cache
+.observablehq
+dist
+
+# Node.js dependencies
+node_modules
+npm-debug.log*
+
+# Python virtual environments & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# macOS system files
+.DS_Store
+
+# Environment variables / secrets (if you use API keys later)
+.env
