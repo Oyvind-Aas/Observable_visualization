@@ -28,7 +28,7 @@ display(
     height: 450,
     marginLeft: 60,
     x: {
-      label: null,
+      label: 'År',
       tickFormat: "d" // Viser 1990, 2000 osv. uten komma
     },
     y: {
@@ -61,14 +61,14 @@ display(
 const wideData = d3.rollups(
   data,
   (rader) => Object.fromEntries(rader.map((r) => [r.energikilde, r.twh])),
-  (d) => d.år
-).map(([år, rad]) => ({ år, ...rad }));
+  (d) => d.År
+).map(([År, rad]) => ({ År, ...rad }));
 
 // Vis tabellen med pen formatering av tall og årstall
 display(
   Inputs.table(wideData, {
     format: {
-      år: (d) => String(d),
+      År: (d) => String(d),
       ...Object.fromEntries(
         energikilder.map((kilde) => [kilde, (v) => v?.toFixed(1)])
       )
