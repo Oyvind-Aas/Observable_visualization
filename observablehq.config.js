@@ -40,3 +40,7 @@ export default {
 pages: [
   {name: "Energiforbruk", path: "/energi"}
 ]
+
+pages: [
+  {name: "Transport", path: "/energi"}
+]
