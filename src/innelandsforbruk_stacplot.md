@@ -56,6 +56,25 @@ display(
 ```
 
 ## Datatabell
+
 ```js
-display(Inputs.table(data));
+// Gjør om fra langt format tilbake til bredt format (én rad per år)
+const wideData = d3.rollups(
+  data,
+  (rader) => Object.fromEntries(rader.map((r) => [r.energikilde, r.twh])),
+  (d) => d.år
+).map(([år, rad]) => ({ år, ...rad }));
+
+// Vis tabellen med pen formatering av tall og årstall
+display(
+  Inputs.table(wideData, {
+    format: {
+      år: (d) => String(d),
+      ...Object.fromEntries(
+        energikilder.map((kilde) => [kilde, (v) => v?.toFixed(1)])
+      )
+    }
+  })
+);
+
 ```
