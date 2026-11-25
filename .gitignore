@@ -24,3 +24,5 @@ env/
 
 # Environment variables / secrets (if you use API keys later)
 .env
+
+.ipynb_checkpoints/
