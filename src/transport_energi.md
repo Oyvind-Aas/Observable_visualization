@@ -6,6 +6,7 @@ title: Energiforbruk til innelands transport etter energikilde
 
 ```js
 // 1. Last inn Parquet-filen
+{
 const table = await FileAttachment("data/transport_energiforbruk.parquet").parquet();
 const data = table.toArray();
 
@@ -18,9 +19,7 @@ const colorRange = [
   "#0D00FF",
   "#b13232"
 ];
-```
 
-```js
 // 3. Tegn stackplot
 display(
   Plot.plot({
@@ -52,11 +51,19 @@ display(
     ]
   })
 );
+}
 ```
 
 ## Datatabell
 
 ```js
+{
+const table = await FileAttachment("data/transport_energiforbruk.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.energikilde))];
+
 // Gjør om fra langt format tilbake til bredt format (én rad per år)
 const wideData = d3.rollups(
   data,
@@ -75,5 +82,58 @@ display(
     }
   })
 );
-
+}
 ```
+
+## Total energiforbruk etter transporttype per år (1990-2025)
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/transporttyper_energiforbruk.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.energikilde))];
+
+const colorRange2 = [
+  "#787878",
+  "#0D00FF",
+  "#91b7ff",
+  "#4a8043"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: 'År',
+      tickFormat: "d" // Viser 1990, 2000 osv. uten komma
+    },
+    y: {
+      label: "TWh",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange2, 
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "twh",
+        fill: "energikilde",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
+
