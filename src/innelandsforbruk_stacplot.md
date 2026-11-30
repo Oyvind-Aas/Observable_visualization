@@ -4,6 +4,8 @@ title: Energiforbruk etter energikilde
 
 # Energiforbruk etter energikilde (1990–2025)
 
+Totalt innenlands energiforbruk i Norge etter energikilde.
+
 ```js
 // 1. Last inn Parquet-filen
 const table = await FileAttachment("data/innenlands_energiforbruk.parquet").parquet();
@@ -77,4 +79,84 @@ display(
   })
 );
 
+```
+
+# Elektrisk energiforbruk og netto eksport
+
+Total produksjon, forbruk og netto import/eksport av elektrisk energi i Norge per år i årene 1990-2025.
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/elektrisitet_forbruk_netto_eksport.parquet").parquet();
+const data = table.toArray().map((d) => ({
+  År: Number(d.År),
+  energipost: String(d.energipost),
+  twh: Number(d.twh)
+}));
+
+// Eksakt rekkefølge slik som i Matplotlib stackplot:
+// 1. Grå base -> 2. Rød (negativ, trekkes fra toppen av grå) -> 3. Grønn (positiv, legges på toppen)
+const energikilder = ["Innenlandsforbruk", "Netto import", "Netto eksport"];
+
+const colorRange = [
+  "#9b9b9d", // Innenlandsforbruk (grå)
+  "#b13232", // Netto import (rød - negativ)
+  "#3A6B2C"  // Netto eksport (grønn - positiv)
+];
+
+// Sorter etter år og beregn kumulative y1 og y2
+const years = [...new Set(data.map((d) => d.År))].sort((a, b) => a - b);
+
+const stackedData = [];
+for (const år of years) {
+  let cumulative = 0;
+  for (const post of energikilder) {
+    const row = data.find((r) => r.År === år && r.energipost === post);
+    const val = row ? row.twh : 0;
+    const y1 = cumulative;
+    const y2 = cumulative + val;
+    cumulative = y2;
+    stackedData.push({ År: år, energipost: post, twh: val, y1, y2 });
+  }
+}
+
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      tickFormat: "d"
+    },
+    y: {
+      label: "Energiforbruk (TWh)",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange,
+      legend: true
+    },
+    marks: [
+      Plot.areaY(stackedData, {
+        x: "År",
+        y1: "y1",
+        y2: "y2",
+        z: "energipost",
+        fill: "energipost",
+        fillOpacity: 0.7,
+        tip: {
+          channels: { TWh: "twh" },
+          format: { y1: false, y2: false }
+        }
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+
+
+}
 ```
