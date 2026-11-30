@@ -160,3 +160,58 @@ display(
 
 }
 ```
+
+## Hovedforbrukere elektrisitet
+
+Hovedforbrukere av elektrisk energi i årene 1990-2025 i Norge. Oljeproduksjon innebærer Oljeproduksjon er elektrisitet til bruk for å utvinne olje og gass. Husholdninger og tjenester inkluderer energibruk i jordbruk, skogbruk, fiske, privat og offentlig tjenesteyting (inkludert forsvar) samt energibruk i private husholdninger unntatt til transport.
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/elektrisitet_hovedforbrukere.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.forbruker))];
+
+const colorRange = [
+  "#3A6B2C",
+  "#787878",
+  "#2706bb",
+  "#a5932d",
+  "#b13232"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: null,
+      tickFormat: "d" // Viser 1990, 2000 osv. uten komma
+    },
+    y: {
+      label: "TWh",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange, // Bruker en pen standard fargepalett (kan byttes ut med egne hex-koder)
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "twh",
+        fill: "forbruker",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
