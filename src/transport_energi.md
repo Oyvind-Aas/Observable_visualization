@@ -221,7 +221,7 @@ display(
       tickFormat: "d" // Viser 1990, 2000 osv. uten komma
     },
     y: {
-      label: "TWh",
+      label: "Antall (mill.)",
       grid: true
     },
     color: {
