@@ -137,9 +137,9 @@ display(
 }
 ```
 
-## Energiforbruk personbiler
+# Personbiler
 
-Energiforbruk til personbiler etter drivstofftype i årene 1990-2025
+Energiforbruk til personbiler og fritidsbåter etter drivstofftype i årene 1990-2025
 
 ```js
 {
@@ -182,6 +182,59 @@ display(
         x: "År",
         y: "twh",
         fill: "energipost",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
+
+Antall registrerte personbiler etter motortype.
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/registrerte_personbiler.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.drivstofftype))];
+
+const colorRange2 = [
+  "#787878",
+  "#7b2727",
+  "#f4c20d",
+  "#3904f8",
+  "#ff0000"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: 'År',
+      tickFormat: "d" // Viser 1990, 2000 osv. uten komma
+    },
+    y: {
+      label: "Antall (mill.)",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange2, 
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "antall",
+        fill: "drivstofftype",
         order: energikilder,
         tip: true
       }),
