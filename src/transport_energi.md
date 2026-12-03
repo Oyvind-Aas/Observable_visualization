@@ -349,4 +349,109 @@ Andel biler etter motortype registrert 31. des. 2025.
 }
 ```
 
+## Nye registrerte personbiler
 
+Nye biler etter motortype/energikilde. Fra ssb sin tabell 14020: Førstegangsregistrerte kjøretøy, etter måned, type registrering og drivstofftype (lenke: https://www.ssb.no/statbank/table/14020)
+
+
+```js
+{
+const table = await FileAttachment("data/registrerte_nye_personbiler.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.drivstofftype))];
+
+const colorRange2 = [
+  "#454545",
+  "#ef880b",
+  "#3904f8"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      type: "utc", // Sikrer at datoer håndteres uten tidssone-forskyvning
+      ticks: d3.utcYear.every(5), // Viser kun hvert 5. år (1995, 2000, 2005, 2010, 2015, 2020, 2025)
+      tickFormat: "%Y" // Formaterer datoen som kun 4-sifret årstall
+    },
+    y: {
+      label: "Antall nye per måned (tusen.)",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange2, 
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "Måned",
+        y: "antall",
+        fill: "drivstofftype",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
+
+**Nye registrerte biler etter drivstofftype prosentvis av alle nye registrerte biler.**
+
+```js
+{
+const table = await FileAttachment("data/prosentvis_nye_personbiler.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.drivstofftype))];
+
+const colorRange2 = [
+  "#454545",
+  "#ef880b",
+  "#3904f8"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      type: "utc", // Sikrer at datoer håndteres uten tidssone-forskyvning
+      ticks: d3.utcYear.every(5), // Viser kun hvert 5. år (1995, 2000, 2005, 2010, 2015, 2020, 2025)
+      tickFormat: "%Y" // Formaterer datoen som kun 4-sifret årstall
+    },
+    y: {
+      label: "Prosent",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange2, 
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "Måned",
+        y: "prosent",
+        fill: "drivstofftype",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
