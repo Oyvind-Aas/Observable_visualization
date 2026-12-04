@@ -37,12 +37,16 @@ export default {
   // preserveIndex: false, // drop /index from URLs
 };
 
-pages: [
-  {name: "Energiforbruk", path: "/energi"}
-]
+
+
 
 pages: [
-  {name: "Transport", path: "/energi"}
+  {name: "Kollektivtransport", path: "src/Kollektivtransport.md"}
+]
+
+
+pages: [
+  {name: "Transport", path: "src/transport_energi.md"}
 ]
 
 pages: [
@@ -50,5 +54,5 @@ pages: [
 ]
 
 pages: [
-  {name: "Kollektivtransport", path: "/energi"}
+  {name: "Energiforbruk", path: "/energi"}
 ]
