@@ -94,5 +94,141 @@ Totalt energiforbruk til boliger og fritidsboliger per år i årene 1990-2025. H
     })
   );
 }
-
 ```
+
+## Elektrisitetsforbruk per bolig
+
+Elektrisk energiforbruk per bolig per år etter boligtype. Hentet fra ssb tabell 10573 (lenke: https://www.ssb.no/statbank/table/10573).
+
+```js
+{
+  // 1. Last inn Parquet-filen
+  const table = await FileAttachment("data/energiforbruk_per_bolig.parquet").parquet();
+  const data = table.toArray();
+
+  const boligtype = [...new Set(data.map((d) => d.bygningstype))];
+
+  // 3. Definer farger og rekkefølge slik som i Matplotlib-koden
+  const seriesConfig = [
+    { label: "Alle bygningstyper", color: "orange", dash: null },
+    { label: "Våningshus", color: "lightblue", dash: null },
+    { label: "Enebolig", color: "forestgreen", dash: null },
+    { label: "Rekkehus og andre kjedehus", color: "red", dash: null },
+    { label: "Leilighet", color: "yellow", dash: null }
+  ];
+
+  // 4. Tegn linjediagram med sirkelmarkører (marker='o')
+  display(
+    Plot.plot({
+      width: 850,
+      height: 500,
+      marginLeft: 60,
+      title: "Elektrisitetsforbruk i ulike bygningstyper (1996-2022)",
+      x: {
+        label: "År",
+        tickFormat: "d", // Viser årstall uten tusenskilletegn (f.eks. 2000)
+        grid: true
+      },
+      y: {
+        label: "MWh",
+        grid: true
+      },
+      color: {
+        domain: seriesConfig.map((s) => s.label),
+        range: seriesConfig.map((s) => s.color),
+        legend: true
+      },
+      marks: [
+        // Linjer med heltrukket stil for total og stiplet ('--') for underkategorier
+        Plot.lineY(data, {
+          x: "År",
+          y: "MWh",
+          stroke: "bygningstype",
+          strokeWidth: 2,
+          strokeDasharray: (d) =>
+            d.bygningstype === "Alle bygningstyper" ? null : "6,4"
+        }),
+
+        // Sirkelmarkører på hvert datapunkt (marker='o') + interaktiv tooltip
+        Plot.dot(data, {
+          x: "År",
+          y: "MWh",
+          fill: "bygningstype",
+          r: 3.5,
+          tip: true
+        }),
+
+        Plot.ruleY([0])
+      ]
+    })
+  );
+}
+```
+
+Spesifikk energiforbruk (kWh/ m${tex`^2`} ) per bolig etter boligtype.
+
+```js
+{
+  // 1. Last inn Parquet-filen
+  const table = await FileAttachment("data/energiforbruk_per_kvm_bolig.parquet").parquet();
+  const data = table.toArray();
+
+  const boligtype = [...new Set(data.map((d) => d.bygningstype))];
+
+  // 3. Definer farger og rekkefølge slik som i Matplotlib-koden
+  const seriesConfig = [
+    { label: "Alle bygningstyper", color: "orange", dash: null },
+    { label: "Våningshus", color: "lightblue", dash: null },
+    { label: "Enebolig", color: "forestgreen", dash: null },
+    { label: "Rekkehus og andre kjedehus", color: "red", dash: null },
+    { label: "Leilighet", color: "yellow", dash: null }
+  ];
+
+  // 4. Tegn linjediagram med sirkelmarkører (marker='o')
+  display(
+    Plot.plot({
+      width: 850,
+      height: 500,
+      marginLeft: 60,
+      title: "Elektrisitetsforbruk i ulike bygningstyper (1996-2022)",
+      x: {
+        label: "År",
+        tickFormat: "d", // Viser årstall uten tusenskilletegn (f.eks. 2000)
+        grid: true
+      },
+      y: {
+        label: "kWh/m²",
+        grid: true
+      },
+      color: {
+        domain: seriesConfig.map((s) => s.label),
+        range: seriesConfig.map((s) => s.color),
+        legend: true
+      },
+      marks: [
+        // Linjer med heltrukket stil for total og stiplet ('--') for underkategorier
+        Plot.lineY(data, {
+          x: "År",
+          y: "MWh",
+          stroke: "bygningstype",
+          strokeWidth: 2,
+          strokeDasharray: (d) =>
+            d.bygningstype === "Alle bygningstyper" ? null : "6,4"
+        }),
+
+        // Sirkelmarkører på hvert datapunkt (marker='o') + interaktiv tooltip
+        Plot.dot(data, {
+          x: "År",
+          y: "MWh",
+          fill: "bygningstype",
+          r: 3.5,
+          tip: true
+        }),
+
+        Plot.ruleY([0])
+      ]
+    })
+  );
+}
+```
+
