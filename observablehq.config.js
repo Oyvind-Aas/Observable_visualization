@@ -44,3 +44,7 @@ pages: [
 pages: [
   {name: "Transport", path: "/energi"}
 ]
+
+pages: [
+  {name: "Energiforbruk boliger", path: "/energi"}
+]
