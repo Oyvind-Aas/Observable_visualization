@@ -98,7 +98,7 @@ Totalt energiforbruk til boliger og fritidsboliger per år i årene 1990-2025. H
 
 ## Elektrisitetsforbruk per bolig
 
-Elektrisk energiforbruk per bolig per år etter boligtype. Hentet fra ssb tabell 10573 (lenke: https://www.ssb.no/statbank/table/10573).
+Gjennomsnittlig elektrisk energiforbruk per bolig per år etter boligtype. Hentet fra ssb tabell 10573 (lenke: https://www.ssb.no/statbank/table/10573).
 
 ```js
 {
@@ -232,3 +232,58 @@ Spesifikk energiforbruk (kWh/ m${tex`^2`} ) per bolig etter boligtype.
 }
 ```
 
+### Energiforbruk etter energibærer
+
+Gjennomsnittlig energiforbruk per bolig per år etter energibærer. Hentet fra ssb tabell 10572 (lenke: https://www.ssb.no/statbank/table/10572)
+
+```js
+{
+  const table = await FileAttachment("data/energiforbruk_per_energibærer.parquet").parquet();
+  const data = table.toArray();
+
+  const energikilder = [...new Set(data.map((d) => d.energibærer))];
+
+  const colorRange2 = [
+    "#3904f8",
+    "#4a8043",
+    "#959595",
+    "#aa4d4d"
+  ];
+
+  display(
+    Plot.plot({
+      width: 850,
+      height: 450,
+      marginLeft: 60,
+      marginRight: 60,
+      x: {
+        label: "År",
+        tickFormat: "d"
+      },
+      y: {
+        label: "MWh",
+        grid: true
+      },
+      color: {
+        domain: energikilder,
+        range: colorRange2,
+        legend: true
+      },
+      marks: [
+        Plot.axisY({
+          anchor: "left",
+          label: "MWh"
+        }),
+        Plot.areaY(data, {
+          x: (d) => Number(d.År), // Sikrer at int64 BigInt konverteres til vanlig tall
+          y: "MWh",
+          fill: "energibærer",
+          order: energikilder,
+          tip: true
+        }),
+        Plot.ruleY([0])
+      ]
+    })
+  );
+}
+```
