@@ -1,23 +1,38 @@
+```js
+const table = await FileAttachment("data/passasjerkilometer_total.parquet").parquet();
+const passasjerstatistikk = table.toArray();
+```
+
 ---
 toc: false
 ---
 
-<div class="hero">
-  <h1>Norsk energi i tall</h1>
-  <h2>Welcome to your new app! Edit&nbsp;<code style="font-size: 90%;">src/index.md</code> to change this page.</h2>
-  <a href="https://observablehq.com/framework/getting-started">Get started<span style="display: inline-block; margin-left: 0.25rem;">↗︎</span></a>
-</div>
-
 <div class="grid grid-cols-2" style="grid-auto-rows: 504px;">
   <div class="card">${
     resize((width) => Plot.plot({
-      title: "Your awesomeness over time 🚀",
-      subtitle: "Up and to the right!",
+      title: "Passasjerstatistikk jernbanen",
+      subtitle: "Mrd. passasjerkilometer transportert per år totalt i Norge",
       width,
-      y: {grid: true, label: "Awesomeness"},
+      x: {
+        label: "År",
+        tickFormat: "d",
+        ticks: 5
+      },
+      y: {
+        grid: true,
+        label: "Mrd. passasjerkm",
+        zero: false
+      },
       marks: [
-        Plot.ruleY([0]),
-        Plot.lineY(aapl, {x: "Date", y: "Close", tip: true})
+        Plot.lineY(
+          passasjerstatistikk,
+          {
+            x: "År",
+            y: "passasjerkilometer",
+            tip: true
+          }
+        ),
+        Plot.ruleY([0])
       ]
     }))
   }</div>
@@ -36,6 +51,7 @@ toc: false
     }))
   }</div>
 </div>
+
 
 ---
 
