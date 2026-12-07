@@ -478,3 +478,56 @@ Andel passasjerkilometer per fjerntogstrekning i 2025
   display(pieSvg.node());
 }
 ```
+
+## Godstransport
+
+Godstransport målt i tonnkm per år i årene 2003-2025. Hentet fra ssb tabell 04780 (lenke: https://www.ssb.no/statbank/table/04780)
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/godstransport_tonnkilometer.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const togstrekning = [...new Set(data.map((d) => d.transporttype))];
+
+const colorRange = [
+    "#3A6B2C",
+    "#3c00ff",
+    "#6d2222"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      tickFormat: "d"
+    },
+    y: {
+      label: "Mrd. tonnkilometer",
+      grid: true
+    },
+    color: {
+      domain: togstrekning,
+      range: colorRange, // Bruker en pen standard fargepalett (kan byttes ut med egne hex-koder)
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "tonnkilometer",
+        fill: "transporttype",
+        order: togstrekning,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
