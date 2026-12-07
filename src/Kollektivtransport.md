@@ -86,7 +86,7 @@ display(
       tickFormat: "d"
     },
     y: {
-      label: "Passasjer km",
+      label: "Mrd. passasjer km",
       grid: true
     },
     color: {
@@ -142,7 +142,60 @@ display(
       tickFormat: "d"
     },
     y: {
-      label: "Passasjer km",
+      label: "Mrd. passasjer km",
+      grid: true
+    },
+    color: {
+      domain: togstrekning,
+      range: colorRange, // Bruker en pen standard fargepalett (kan byttes ut med egne hex-koder)
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "passasjerkilometer",
+        fill: "togstrekning",
+        order: togstrekning,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
+
+### Intercity
+
+Passasjerstatistikk om Intercityrutene etter strekning per år i årene 2012-2025. 
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/passasjerkilometer_intercity.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const togstrekning = [...new Set(data.map((d) => d.togstrekning))];
+
+const colorRange = [
+    "#3c00ff",
+    "#3A6B2C",
+    "#6d2222"
+];
+
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      tickFormat: "d"
+    },
+    y: {
+      label: "Mrd. passasjer km",
       grid: true
     },
     color: {
