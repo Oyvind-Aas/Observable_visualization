@@ -1,17 +1,62 @@
 ```js
 const table = await FileAttachment("data/passasjerkilometer_total.parquet").parquet();
 const passasjerstatistikk = table.toArray();
+
+const table2 = await FileAttachment("data/innenlands_energiforbruk.parquet").parquet();
+const energy_data = table2.toArray();
+
+const energikilder = [...new Set(energy_data.map((d) => d.energikilde))];
+
+const colorRange = [
+  "#0D00FF",
+  "#787878",
+  "#b13232",
+  "#3A6B2C",
+  "#e131db"
+];
 ```
 
 ---
-toc: false
+Norge i tall
 ---
 
-<div class="grid grid-cols-2" style="grid-auto-rows: 504px;">
+<div class="card">${
+  resize((width) => Plot.plot({
+    title: "Energiforbruk per energikilde per år",
+    subtitle: "Kilde: https://www.ssb.no/statbank/table/11561",
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: "År",
+      tickFormat: "d" // Viser 1990, 2000 osv. uten komma
+    },
+    y: {
+      label: "TWh",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange,
+      legend: true
+    },
+    marks: [
+      Plot.areaY(energy_data, {
+        x: "år",
+        y: "twh",
+        fill: "energikilde",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  }))
+}</div>
+</div>
   <div class="card">${
     resize((width) => Plot.plot({
       title: "Passasjerstatistikk jernbanen",
-      subtitle: "Mrd. passasjerkilometer transportert per år totalt i Norge",
+      subtitle: "Kilde: https://www.ssb.no/statbank/table/04780",
       width,
       x: {
         label: "År",
@@ -36,21 +81,7 @@ toc: false
       ]
     }))
   }</div>
-  <div class="card">${
-    resize((width) => Plot.plot({
-      title: "How big are penguins, anyway? 🐧",
-      width,
-      grid: true,
-      x: {label: "Body mass (g)"},
-      y: {label: "Flipper length (mm)"},
-      color: {legend: true},
-      marks: [
-        Plot.linearRegressionY(penguins, {x: "body_mass_g", y: "flipper_length_mm", stroke: "species"}),
-        Plot.dot(penguins, {x: "body_mass_g", y: "flipper_length_mm", stroke: "species", tip: true})
-      ]
-    }))
-  }</div>
-</div>
+  
 
 
 ---
