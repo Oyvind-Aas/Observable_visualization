@@ -17,7 +17,8 @@ const energikilder = [...new Set(data.map((d) => d.energikilde))];
 const colorRange = [
   "#0D00FF",
   "#787878",
-  "#b13232",
+  "#7d2c2c",
+  "#ef880b",
   "#3A6B2C",
   "#e131db"
 ];

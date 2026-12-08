@@ -11,8 +11,8 @@ Produksjon av fossile produkter per år i årene 1990-2025. Energimengde i PWh, 
 
   const colorRange = [
     "#959595",
-    "#ef880b",
-    "#7d2c2c"
+    "#7d2c2c",
+    "#ef880b"
   ];
 
 
