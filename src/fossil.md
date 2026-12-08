@@ -1,6 +1,6 @@
 # Fossile energikilder
 
-Produksjon av fossile produkter per år i årene 1990-2025. Energimengde i PWh, der 1PWh = 1000 TWh. Hentet fra ssb tabell 11561 (lenke: https://www.ssb.no/statbank/table/11561)
+Produksjon av fossile produkter per år i årene 1990-2025. Energi i PWh, der 1PWh = 1000 TWh. Hentet fra ssb tabell 11561 (lenke: https://www.ssb.no/statbank/table/11561)
 
 ```js
 {
