@@ -56,3 +56,7 @@ pages: [
 pages: [
   {name: "Energiforbruk", path: "/energi"}
 ]
+
+pages: [
+  {name: "Olje og gassproduksjon", path: "/energi"}
+]
