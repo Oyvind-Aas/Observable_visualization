@@ -53,3 +53,59 @@ Produksjon av fossile produkter per år i årene 1990-2025. Energimengde i PWh, 
   );
 }
 ```
+
+## Energiforbruk til olje og gassproduksjon
+
+Energi brukt til å produsere olje og gass etter energikilde per år i årene 1990-2025.
+
+```js
+{
+  const table = await FileAttachment("data/energi_til_energiproduksjon.parquet").parquet();
+  const data = table.toArray();
+
+  const energikilder = [...new Set(data.map((d) => d.energikilde))];
+
+  const colorRange = [
+    "#ef880b",
+    "#959595",
+    "#0D00FF"
+  ];
+
+
+  display(
+    Plot.plot({
+      width: 850,
+      height: 450,
+      marginLeft: 60,
+      marginRight: 60,
+      x: {
+        label: "År",
+        tickFormat: "d"
+      },
+      y: {
+        label: "TWh",
+        grid: true
+      },
+      color: {
+        domain: energikilder,
+        range: colorRange,
+        legend: true
+      },
+      marks: [
+        Plot.axisY({
+          anchor: "left",
+          label: "TWh"
+        }),
+        Plot.areaY(data, {
+          x: (d) => Number(d.År), // Sikrer at int64 BigInt konverteres til vanlig tall
+          y: "TWh",
+          fill: "energikilde",
+          order: energikilder,
+          tip: true
+        }),
+        Plot.ruleY([0])
+      ]
+    })
+  );
+}
+```
