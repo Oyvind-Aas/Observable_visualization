@@ -14,8 +14,8 @@ const transportmåte = [...new Set(data.map((d) => d.transportmåte))];
 const colorRange = [
     "#6d2222",
     "#3A6B2C",
-    "#ef880b",
-    "#3c00ff"
+    "#3c00ff",
+    "#ef880b"
 ];
 
 // 3. Tegn stackplot
