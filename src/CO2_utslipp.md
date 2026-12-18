@@ -60,6 +60,114 @@ display(
 
 ```
 
+Andel klimagasser per utslippskilde i 2025.
+
+```js
+{
+  const table = await FileAttachment("data/totalutslipp_energikilde.parquet").parquet();
+  const data = table.toArray();
+
+  const energikilder = [...new Set(data.map((d) => d.energikilde))];
+
+  const lastYear = d3.max(data, (d) => d.År);
+  const lastYearData = data.filter((d) => d.År === lastYear);
+  const totalCars = d3.sum(lastYearData, (d) => d.tonn);
+
+  const colorRange2 = [
+    "#6E2525" ,
+    "#787878",
+    '#0D00FF',
+    "#A6A1FF",
+    "#378D1F",
+    "#FEFE22",
+    "#FF0000",
+    "#FFAE00"
+  ];
+
+  const color = d3.scaleOrdinal()
+    .domain(energikilder)
+    .range(colorRange2);
+
+  const pieSize = Math.min(width - 40, 650);
+  const titleHeight = 40;
+  const radius = pieSize / 3;
+
+  const pie = d3.pie()
+    .sort(null)
+    .value((d) => d.tonn);
+
+  const arc = d3.arc()
+    .innerRadius(0)
+    .outerRadius(radius - 10);
+
+  const labelArc = d3.arc()
+    .innerRadius(radius * 0.65)
+    .outerRadius(radius * 0.65);
+
+  const pieSvg = d3.create("svg")
+    .attr("width", pieSize)
+    .attr("height", pieSize + titleHeight)
+    .attr("viewBox", [-pieSize / 2, -pieSize / 2 - titleHeight, pieSize, pieSize + titleHeight])
+    .attr("style", "display: block; margin: 0 auto; max-width: 100%; height: auto; font: 14px sans-serif;");
+
+  // Tittel
+  pieSvg.append("text")
+    .attr("x", 0)
+    .attr("y", -pieSize / 2 - 14)
+    .attr("text-anchor", "middle")
+    .attr("font-size", "18px")
+    .attr("font-weight", "bold")
+    .attr("fill", "currentColor")
+    .text(`Fordeling av klimagassutslipp i ${lastYear}`);
+
+  // Sektorene
+  pieSvg.append("g")
+    .attr("stroke", "white")
+    .attr("stroke-width", 2)
+    .selectAll("path")
+    .data(pie(lastYearData))
+    .join("path")
+      .attr("fill", (d) => color(d.data.energikilde))
+      .attr("d", arc)
+    .append("title")
+      .text((d) => {
+        const pct = ((d.data.tonn / totalCars) * 100).toFixed(1).replace(".", ",");
+        return `${d.data.energikilde} (${lastYear}): ${d.data.tonn.toLocaleString("nb-NO")} (${pct} %)`;
+      });
+
+  // Tekst og prosent inni sektorene
+  const labels = pieSvg.append("g")
+    .attr("text-anchor", "middle")
+    .selectAll("text")
+    .data(pie(lastYearData))
+    .join("text")
+      .attr("transform", (d) => `translate(${labelArc.centroid(d)})`)
+      .attr("fill", "white");
+
+  // Linje 1: Drivstofftype
+  labels.append("tspan")
+    .attr("x", 0)
+    .attr("dy", "-0.2em")
+    .attr("font-weight", "bold")
+    .text((d) => {
+      const pct = (d.data.tonn / totalCars) * 100;
+      return pct >= 3 ? d.data.energikilde : "";
+    });
+
+  // Linje 2: Prosentandel
+  labels.append("tspan")
+    .attr("x", 0)
+    .attr("dy", "1.2em")
+    .attr("font-size", "13px")
+    .text((d) => {
+      const pct = (d.data.tonn / totalCars) * 100;
+      return pct >= 3 ? `${pct.toFixed(1).replace(".", ",")} %` : "";
+    });
+
+  display(pieSvg.node());
+}
+```
+
 ## Datatabell
 
 ```js
