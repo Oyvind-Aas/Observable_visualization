@@ -373,12 +373,10 @@ const data = table.toArray();
 const energikilder = [...new Set(data.map((d) => d.energikilde))];
 
 const colorRange = [
-  "#6E2525" ,
-  "#FF0000",
-  "#787878",
-  '#0D00FF',
-  "#A6A1FF",
-  "#378D1F"
+  "#FFAE00",
+  "#971616",
+  "#0E03E6",
+  "#000000"
 ];
 // 3. Tegn stackplot
 display(
