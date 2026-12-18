@@ -60,3 +60,7 @@ pages: [
 pages: [
   {name: "Olje og gassproduksjon", path: "/energi"}
 ]
+
+pages: [
+  {name: "CO2-utslipp", path: "src/CO2_utslipp.md"}
+]
