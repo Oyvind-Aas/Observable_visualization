@@ -1,8 +1,10 @@
 ---
-title: Energiforbruk til innelands transport etter energikilde
+title: Transport
 ---
 
-# Energiforbruk til transport etter energikilde (1990–2025)
+# Transport
+
+Energiforbruk til innenlands transport etter energikilde i årene (1990–2025). Tall fra ssb tabell 11561 (lenke: https://www.ssb.no/statbank/table/11561)
 
 ```js
 // 1. Last inn Parquet-filen
