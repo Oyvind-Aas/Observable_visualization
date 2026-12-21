@@ -247,7 +247,7 @@ Gjennomsnittlig energiforbruk per bolig per år etter energibærer. Hentet fra s
     "#3904f8",
     "#4a8043",
     "#959595",
-    "#aa4d4d"
+    "#FFAE00"
   ];
 
   display(
