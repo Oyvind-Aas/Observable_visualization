@@ -516,3 +516,59 @@ display(
 );
 }
 ```
+
+# Oppvarming andre næringer og husholdninger
+
+Klimagassutslipp fra andre næringer og husholdninger etter energiprodukt i årene 1990-2025.
+
+```js
+{
+// 1. Last inn Parquet-filen
+const table = await FileAttachment("data/oppvarming_energiprodukt.parquet").parquet();
+const data = table.toArray();
+
+// 2. Hent ut unike energikilder automatisk (i samme rekkefølge som kolonnene i DataFramen)
+const energikilder = [...new Set(data.map((d) => d.energikilde))];
+
+const colorRange = [
+  "#6E2525",
+  "#A7A5A5",
+  "#378D1F",
+  "#FFAE00",
+  "#F40202" ,
+  "#000000",
+  "#0E03E6"
+];
+// 3. Tegn stackplot
+display(
+  Plot.plot({
+    width: 850,
+    height: 450,
+    marginLeft: 60,
+    x: {
+      label: null,
+      tickFormat: "d" // Viser 1990, 2000 osv. uten komma
+    },
+    y: {
+      label: "Tonn CO2 eq.",
+      grid: true
+    },
+    color: {
+      domain: energikilder,
+      range: colorRange, // Bruker en pen standard fargepalett (kan byttes ut med egne hex-koder)
+      legend: true
+    },
+    marks: [
+      Plot.areaY(data, {
+        x: "År",
+        y: "tonn",
+        fill: "energikilde",
+        order: energikilder,
+        tip: true
+      }),
+      Plot.ruleY([0])
+    ]
+  })
+);
+}
+```
