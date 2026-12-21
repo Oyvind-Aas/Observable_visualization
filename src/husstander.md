@@ -19,7 +19,7 @@ Totalt energiforbruk til boliger og fritidsboliger per år i årene 1990-2025. H
     "#9277f3",
     "#4a8043",
     "#959595",
-    "#aa4d4d",
+    "#814545",
     "#ef880b",
     "#3904f8",
     "#b13232"
@@ -123,7 +123,6 @@ Gjennomsnittlig elektrisk energiforbruk per bolig per år etter boligtype. Hente
       width: 850,
       height: 500,
       marginLeft: 60,
-      title: "Elektrisitetsforbruk i ulike bygningstyper (1996-2022)",
       x: {
         label: "År",
         tickFormat: "d", // Viser årstall uten tusenskilletegn (f.eks. 2000)
@@ -165,6 +164,8 @@ Gjennomsnittlig elektrisk energiforbruk per bolig per år etter boligtype. Hente
 }
 ```
 
+## Elektrisitetsforbruk per areal
+
 Spesifikk energiforbruk (kWh/ m${tex`^2`} ) per bolig etter boligtype.
 
 ```js
@@ -190,7 +191,6 @@ Spesifikk energiforbruk (kWh/ m${tex`^2`} ) per bolig etter boligtype.
       width: 850,
       height: 500,
       marginLeft: 60,
-      title: "Elektrisitetsforbruk i ulike bygningstyper (1996-2022)",
       x: {
         label: "År",
         tickFormat: "d", // Viser årstall uten tusenskilletegn (f.eks. 2000)
@@ -232,7 +232,7 @@ Spesifikk energiforbruk (kWh/ m${tex`^2`} ) per bolig etter boligtype.
 }
 ```
 
-### Energiforbruk etter energibærer
+## Energiforbruk etter energibærer
 
 Gjennomsnittlig energiforbruk per bolig per år etter energibærer. Hentet fra ssb tabell 10572 (lenke: https://www.ssb.no/statbank/table/10572)
 
